@@ -246,7 +246,7 @@ function readInto(fd, buffer, offset, length, position) {
 }
 
 function resolveFsPath(path) {
-  return pathModule.resolve(path instanceof root.URL ? fileURLToPath(path) : path);
+  return pathModule.resolve(path instanceof root.URL ? decodeLocalFilePath(path) : path);
 }
 
 // Sync core of the module; the callback and promise APIs wrap the same bridge ops.

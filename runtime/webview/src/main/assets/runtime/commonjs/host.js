@@ -102,8 +102,7 @@ defineBuiltin("querystring", {
     return output;
   },
 });
-function fileURLToPath(url) {
-  var parsed = new URL(url);
+function decodeLocalFilePath(parsed) {
   if (parsed.protocol !== "file:" || parsed.hostname) {
     throw new TypeError("Expected a local file URL");
   }
@@ -120,7 +119,12 @@ defineBuiltin("url", {
     var pathname = pathModule.resolve(path).split("/").map(encodeURIComponent).join("/");
     return new URL("file://" + pathname);
   },
-  fileURLToPath: fileURLToPath,
+  fileURLToPath: function (url) {
+    var parsed = new URL(url);
+    // Older plugins also pass the WebView's document URL to this shim.
+    if (parsed.protocol !== "file:" || parsed.hostname) return parsed.pathname;
+    return decodeLocalFilePath(parsed);
+  },
 });
 defineBuiltin("punycode", {
   ucs2: {

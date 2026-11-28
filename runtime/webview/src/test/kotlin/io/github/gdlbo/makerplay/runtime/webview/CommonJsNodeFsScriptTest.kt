@@ -26,8 +26,8 @@ class CommonJsNodeFsScriptTest {
             assert.equal(fs.readFileSync(fileUrl, "utf8"), translation);
             assert.equal(await fs.promises.readFile(fileUrl, "utf8"), translation);
             assert.throws(() => fs.readFileSync(new URL("https://example.test/English.json")), TypeError);
-            assert.throws(() => url.fileURLToPath("https://example.test/game/English.json"), TypeError);
-            assert.throws(() => url.fileURLToPath("file://remote/game/English.json"), TypeError);
+            assert.equal(url.fileURLToPath("https://game.test/session/a/asset/index.html"), "/session/a/asset/index.html");
+            assert.equal(url.fileURLToPath("file://remote/game/English.json"), "/game/English.json");
             assert.throws(() => url.fileURLToPath("file:///game/lang%2FEnglish.json"), TypeError);
             assert.throws(() => url.fileURLToPath("file:///game/lang%5CEnglish.json"), TypeError);
             """.trimIndent(),
