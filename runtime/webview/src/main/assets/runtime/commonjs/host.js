@@ -106,10 +106,22 @@ function decodeLocalFilePath(parsed) {
   if (parsed.protocol !== "file:" || parsed.hostname) {
     throw new TypeError("Expected a local file URL");
   }
-  if (/%(?:00|2f|5c)/i.test(parsed.pathname)) {
+  return decodeUrlPath(parsed.pathname);
+}
+
+function decodeUrlPath(pathname) {
+  if (/%(?:00|2f|5c)/i.test(pathname)) {
     throw new TypeError("File URL contains an encoded path separator or null byte");
   }
-  return decodeURIComponent(parsed.pathname);
+  return decodeURIComponent(pathname);
+}
+
+function gameAssetUrlToPath(url) {
+  var location = root.location;
+  if (!location || url.protocol !== "https:" || url.origin !== location.origin) return null;
+  var mount = /^\/session\/[a-z0-9-]+\/asset\//i.exec(location.pathname);
+  if (!mount || !url.pathname.startsWith(mount[0])) return null;
+  return "/game/" + decodeUrlPath(url.pathname.slice(mount[0].length));
 }
 
 defineBuiltin("url", {
@@ -121,7 +133,9 @@ defineBuiltin("url", {
   },
   fileURLToPath: function (url) {
     var parsed = new URL(url);
-    // Older plugins also pass the WebView's document URL to this shim.
+    // Plugins use the document URL to find files beside the game entry point.
+    var gamePath = gameAssetUrlToPath(parsed);
+    if (gamePath !== null) return gamePath;
     if (parsed.protocol !== "file:" || parsed.hostname) return parsed.pathname;
     return decodeLocalFilePath(parsed);
   },

@@ -30,6 +30,12 @@ class CommonJsNodeFsScriptTest {
             assert.equal(url.fileURLToPath("file://remote/game/English.json"), "/game/English.json");
             assert.throws(() => url.fileURLToPath("file:///game/lang%2FEnglish.json"), TypeError);
             assert.throws(() => url.fileURLToPath("file:///game/lang%5CEnglish.json"), TypeError);
+            globalThis.location = new URL("https://game.test/session/test-session/asset/index.html");
+            const assetUrl = new URL("翻訳/English%20100%25%20%231%3F.json", location);
+            assert.equal(url.fileURLToPath(location.href), "/game/index.html");
+            assert.equal(url.fileURLToPath(assetUrl), filename);
+            assert.equal(fs.readFileSync(assetUrl, "utf8"), translation);
+            assert.throws(() => fs.readFileSync(new URL("/session/other/asset/English.json", location)), TypeError);
             """.trimIndent(),
         )
     }

@@ -246,7 +246,10 @@ function readInto(fd, buffer, offset, length, position) {
 }
 
 function resolveFsPath(path) {
-  return pathModule.resolve(path instanceof root.URL ? decodeLocalFilePath(path) : path);
+  if (path instanceof root.URL) {
+    path = gameAssetUrlToPath(path) ?? decodeLocalFilePath(path);
+  }
+  return pathModule.resolve(path);
 }
 
 // Sync core of the module; the callback and promise APIs wrap the same bridge ops.
