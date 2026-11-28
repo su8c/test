@@ -6,7 +6,9 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 
 private fun ApplicationExtension.configureAndroidApplication() {
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 0 }
+    }
     defaultConfig {
         minSdk = 31
         targetSdk = 37
@@ -18,7 +20,9 @@ private fun ApplicationExtension.configureAndroidApplication() {
 }
 
 private fun LibraryExtension.configureAndroidLibrary() {
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 0 }
+    }
     defaultConfig.minSdk = 31
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
