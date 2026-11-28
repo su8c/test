@@ -1,0 +1,26 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+-keep class io.github.gdlbo.makerplay.runtime.webview.nativebridge.RpgmNative {
+    public static <methods>;
+}
+-keep interface io.github.gdlbo.makerplay.runtime.webview.nativebridge.RpgmNative$BytesCallback {
+    <methods>;
+}
+-keepclassmembers class * implements io.github.gdlbo.makerplay.runtime.webview.nativebridge.RpgmNative$BytesCallback {
+    void onSuccess(byte[]);
+    void onError(java.lang.String);
+}
+-keep class io.github.gdlbo.makerplay.runtime.webview.nativebridge.** {
+    <methods>;
+}
+-keep class io.github.gdlbo.makerplay.runtime.wolf.WolfNativeJni {
+    <methods>;
+}
